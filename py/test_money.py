@@ -13,7 +13,7 @@ class TestMoney(unittest.TestCase) :
     def testMultiplication(self) :
         tenEuros = Money(10, "EUR")
         twentyEuros = Money(20, "EUR")
-        self.assertEquals(twentyEuros, tenEuros.times(2))
+        self.assertEqual(twentyEuros, tenEuros.times(2))
 
     def testDivision(self) :
         originalMoney = Money(4002, "KRW")
@@ -58,11 +58,14 @@ class TestMoney(unittest.TestCase) :
         ):
             portfolio.evaluate(self.bank, "Kalganid")
 
-    def testConversion(self) :
+    def testConversionWithDifferentRatesBetweenTwoCurrencies(self) :
         bank = Bank()
         bank.addExchangeRate("EUR", "USD", 1.2)
         tenEuros = Money(10, "EUR")
         self.assertEqual(bank.convert(tenEuros, "USD"), Money(12, "USD"))
+
+        self.bank.addExchangeRate("EUR", "USD", 1.3)
+        self.assertEqual(self.bank.convert(tenEuros, "USD"), Money(13, "USD"))
 
     def testConversionWithMissingExchangeRate(self) :
         bank = Bank()

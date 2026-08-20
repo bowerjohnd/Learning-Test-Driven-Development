@@ -31,4 +31,3 @@ func (b Bank) Convert(money Money, currencyTo string) (convertedMoney *Money, er
 func NewBank() Bank {
 	return Bank{exchangeRates: make(map[string]float64)}
 }
-
